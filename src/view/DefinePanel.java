@@ -52,7 +52,6 @@ public class DefinePanel extends JPanel {
 
         JPanel scenarioPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         scenarioPanel.setBorder(BorderFactory.createTitledBorder("2c. Scenario Selection"));
-        // Şimdilik Education modunun senaryolarını ekliyoruz
         scenarioComboBox = new JComboBox<>(new String[]{"Scenario C - Team Alpha", "Scenario D - Team Beta"});
         scenarioPanel.add(new JLabel("Select Scenario: "));
         scenarioPanel.add(scenarioComboBox);
@@ -67,7 +66,6 @@ public class DefinePanel extends JPanel {
         buttonPanel.add(backButton);
         buttonPanel.add(nextButton);
 
-        // Başlık
         JLabel titleLabel = new JLabel("Step 2: Define Quality Dimensions", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
         titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
