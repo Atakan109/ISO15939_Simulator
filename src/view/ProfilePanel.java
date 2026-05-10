@@ -3,22 +3,25 @@ package view;
 import javax.swing.*;
 import java.awt.*;
 
-public class ProfilePanel extends JPanel {
+//  kullanici bilgileri alinir
+public class ProfilePanel extends BaseStepPanel {
     private JTextField usernameField;
     private JTextField schoolField;
     private JTextField sessionField;
-    private JButton nextButton;
 
     public ProfilePanel() {
-        setLayout(new BorderLayout());
+        super("Step 1: Profile");
+        buildContent();
+    }
 
+    @Override
+    protected void buildContent() {
         JPanel formPanel = new JPanel(new GridLayout(3, 2, 10, 20));
         formPanel.setBorder(BorderFactory.createEmptyBorder(50, 50, 50, 50));
 
         formPanel.add(new JLabel("Username:"));
         usernameField = new JTextField();
         formPanel.add(usernameField);
-
 
         formPanel.add(new JLabel("School:"));
         schoolField = new JTextField();
@@ -28,19 +31,11 @@ public class ProfilePanel extends JPanel {
         sessionField = new JTextField();
         formPanel.add(sessionField);
 
-        nextButton = new JButton("Next");
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        buttonPanel.add(nextButton);
-
-        JLabel titleLabel = new JLabel("Step 1: Profile", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
-
-        add(titleLabel, BorderLayout.NORTH);
         add(formPanel, BorderLayout.CENTER);
-        add(buttonPanel, BorderLayout.SOUTH);
+        add(createButtonPanel(false, true), BorderLayout.SOUTH);
     }
 
+    // alanlar bos mu kontrol et  bossa uyari goster
     public boolean validateFields() {
         if (usernameField.getText().trim().isEmpty()) {
             JOptionPane.showMessageDialog(this,
@@ -64,9 +59,5 @@ public class ProfilePanel extends JPanel {
             return false;
         }
         return true;
-    }
-
-    public JButton getNextButton() {
-        return nextButton;
     }
 }

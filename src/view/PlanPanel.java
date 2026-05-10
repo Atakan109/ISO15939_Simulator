@@ -1,40 +1,29 @@
 package view;
 
+import model.Dimension;
+import model.Metric;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.List;
 
-public class PlanPanel extends JPanel {
+//  secilen senaryonun metriklerini tablo olarak gosterir (read-only)
+public class PlanPanel extends BaseStepPanel {
     private JTable metricsTable;
-    private JButton nextButton;
-    private JButton backButton;
+    private DefaultTableModel tableModel;
 
     public PlanPanel() {
-        setLayout(new BorderLayout());
+        super("Step 3: Plan Measurement");
+        buildContent();
+    }
 
-        JLabel titleLabel = new JLabel("Step 3: Plan Measurement", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Arial", Font.BOLD, 18));
-        titleLabel.setBorder(BorderFactory.createEmptyBorder(20, 0, 10, 0));
-
+    @Override
+    protected void buildContent() {
         String[] columnNames = {"Dimension", "Metric", "Coeff", "Direction", "Range", "Unit"};
-
-        Object[][] data = {
-                {"Usability (25)", "SUS score", 50, "Higher↑", "0-100", "points"},
-                {"", "Onboarding time", 50, "Lower↓", "0-60", "min"},
-                {"Perf. Efficiency (20)", "Video start time", 50, "Lower↓", "0-15", "sec"},
-                {"", "Concurrent exams", 50, "Higher↑", "0-600", "users"},
-                {"Accessibility (20)", "WCAG compliance", 50, "Higher↑", "0-100", "%"},
-                {"", "Screen reader score", 50, "Higher↑", "0-100", "%"},
-                {"Reliability (20)", "Uptime", 50, "Higher↑", "95-100", "%"},
-                {"", "MTTR", 50, "Lower↓", "0-120", "min"},
-                {"Func. Suitability (15)", "Feature completion", 50, "Higher↑", "0-100", "%"},
-                {"", "Assignment submit rate", 50, "Higher↑", "0-100", "%"}
-        };
-
-        DefaultTableModel tableModel = new DefaultTableModel(data, columnNames) {
+        tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return false;
+                return false; // tablo duzenlenemez
             }
         };
 
@@ -45,17 +34,22 @@ public class PlanPanel extends JPanel {
         JScrollPane scrollPane = new JScrollPane(metricsTable);
         scrollPane.setBorder(BorderFactory.createEmptyBorder(10, 20, 20, 20));
 
-        JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-        backButton = new JButton("Back");
-        nextButton = new JButton("Next");
-        buttonPanel.add(backButton);
-        buttonPanel.add(nextButton);
-
-        add(titleLabel, BorderLayout.NORTH);
         add(scrollPane, BorderLayout.CENTER);
-        add(buttonPanel, BorderLayout.SOUTH);
+        add(createButtonPanel(true, true), BorderLayout.SOUTH);
     }
 
-    public JButton getNextButton() { return nextButton; }
-    public JButton getBackButton() { return backButton; }
+    // gelen dimension listesinden tabloyu doldur
+    // ilk metrikte dimension adini goster sonrakilerde bos birak
+    public void loadScenario(List<Dimension> dimensions) {
+        tableModel.setRowCount(0);
+        for (Dimension dim : dimensions) {
+            boolean firstMetric = true;
+            for (Metric m : dim.getMetrics()) {
+                String dimLabel = firstMetric ? dim.getName() + " (" + (int) dim.getDimensionCoefficient() + ")" : "";
+                Object[] row = {dimLabel, m.getName(), (int) m.getCoefficient(), m.getDirection(), m.getRange(), m.getUnit()};
+                tableModel.addRow(row);
+                firstMetric = false;
+            }
+        }
+    }
 }
