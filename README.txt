@@ -62,3 +62,7 @@ yardim aldim. Ozellikle:
 - RadarChartPanel kısmında
 - Swing layout yapisini anlamak icin sorular sordum
 - Kodu yazarken aldıgım hatalarda yardım aldım.
+
+
+## 🎥 Proje Tanıtım Videosu
+https://drive.google.com/file/d/1Td5KQ7qiuv6PzzI8Xkl4MO8R5jZlU3Hk/view?usp=sharing
